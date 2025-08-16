@@ -1,5 +1,6 @@
 package amz.qa.testCases;
 
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 
@@ -34,7 +35,7 @@ public class AmzProdTestPage extends AmzTestBase{
 	}
 	
 	@BeforeMethod
-	public void setup() {
+	public void setup() throws FileNotFoundException {
 		
 		System.setProperty("webdriver.chrome.driver","C:\\Users\\kesha\\Downloads\\chromedriver-win64 (2)\\chromedriver-win64\\chromedriver.exe");
 		// driver = new ChromeDriver();
