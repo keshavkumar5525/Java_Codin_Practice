@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [Amazon Website Test Automation suite]" guice-stage="DEVELOPMENT">
+  <test thread-count="5" name="Amazon Test(failed)">
+    <classes>
+      <class name="amz.qa.testCases.AmzProdTestPage">
+        <methods>
+          <include name="validateScrollPageAndBuy"/>
+          <include name="tearDownMethod"/>
+          <include name="setup"/>
+        </methods>
+      </class> <!-- amz.qa.testCases.AmzProdTestPage -->
+      <class name="amz.qa.testCases.CkOutPageTest">
+        <methods>
+          <include name="validatePageUrl"/>
+          <include name="setup"/>
+          <include name="tearDown"/>
+        </methods>
+      </class> <!-- amz.qa.testCases.CkOutPageTest -->
+    </classes>
+  </test> <!-- Amazon Test(failed) -->
+</suite> <!-- Failed suite [Amazon Website Test Automation suite] -->
