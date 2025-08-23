@@ -24,9 +24,8 @@ import amz.qa.base.AmzTestBase;
 
 public class ProductsPage extends AmzTestBase {
 	   TestUtil testutil;
-	 @FindBy(xpath="(//img[@alt=(\"NIKE Revolution 7 Men's Road Running Shoes\" ) ])[1]")
-	 WebElement imageOfProd;
-//	 
+	 @FindBy(xpath="//div[@class='a-section aok-relative s-image-tall-aspect']")
+      WebElement imageOfProd;
 //	 @FindBy(xpath="//a[contains(text(),'See All Buying Options')]")
 //	 WebElement purchaseButton;
 //	 
@@ -94,7 +93,7 @@ public class ProductsPage extends AmzTestBase {
 		    
 		    // Click the button to proceed to buy
 		   // driver.manage().timeouts().pageLoadTimeout(10000, TimeUnit.MILLISECONDS);
-		    driver.manage().timeouts().pageLoadTimeout(testutil.PAGE_LOAD_TIMEOUT,TimeUnit.SECONDS);
+		    driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(6));
 		    proceedToBuyButton.click();
 		    
 		    

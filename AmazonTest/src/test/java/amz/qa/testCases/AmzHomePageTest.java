@@ -33,15 +33,8 @@ public AmzHomePageTest() throws FileNotFoundException {
 	   super();
 }
 @BeforeMethod
-    public void setup() {
-	 
-    	System.setProperty("webdriver.chrome.driver", "C:\\Users\\kesha\\Downloads\\chromedriver-win64 (2)\\chromedriver-win64\\chromedriver.exe");
-   	    driver= new ChromeDriver();
-   	 
-        driver.manage().window().maximize();
-        driver.manage().deleteAllCookies();
-        
-        driver.get(prop.getProperty("url"));
+    public void setup() throws FileNotFoundException {
+	    browserInitialization();
         testutil= new TestUtil();
         loginpage = new AmzLoginPage();
         homepage = loginpage.login(prop.getProperty("email"), prop.getProperty("password"));
@@ -62,23 +55,18 @@ public AmzHomePageTest() throws FileNotFoundException {
     }
     @DataProvider
     public Object[][] getProdTestData(){
-  	Object data[][] = TestUtil.getTestData(sheetName);
+  	Object data[][] = TestUtil.getTestData("Sheet1");
   	  return data;
     }
     @Test(priority=2, dataProvider= "getProdTestData")
     public void validateProdSearch(String productName) throws IOException {
     	loginpage = new AmzLoginPage();
     	prodPage= homepage.searchProduct(productName);
-    	
-    	
-    }
+    	 }
     
     @AfterMethod
     public void tearDown() {
     	driver.quit();
     	
     }
-    
-
-
 }

@@ -37,28 +37,14 @@ public class AmzProdTestPage extends AmzTestBase{
 	@BeforeMethod
 	public void setup() throws FileNotFoundException {
 		
-		System.setProperty("webdriver.chrome.driver","C:\\Users\\kesha\\Downloads\\chromedriver-win64 (2)\\chromedriver-win64\\chromedriver.exe");
-		// driver = new ChromeDriver();
-		 ChromeOptions options = new ChromeOptions();
-	        options.addArguments("--disable-gpu");
-	        
-	        driver = new ChromeDriver(options);
-
-	
-		driver.manage().window().maximize();
-		driver.manage().deleteAllCookies();
-		driver.get(prop.getProperty("url"));
+		    browserInitialization();
 		
 		    testutil= new TestUtil(); 
 	        loginpage = new AmzLoginPage();
 	        homepage = loginpage.login(prop.getProperty("email"), prop.getProperty("password"));
 	        prodPage = new ProductsPage();
 	       
-	        
-	        	        
-	       
-		
-	}
+	    }
 	
 //	@Test(priority=0)
 //	public void validatePageTitle() {
@@ -84,12 +70,7 @@ public class AmzProdTestPage extends AmzTestBase{
 		 
 		 prodPage.proceedToBuy();
 		 
-		 
-		 
-		
-	}
-	
-	
+}
 	
 	@AfterMethod
 	public void tearDownMethod() {

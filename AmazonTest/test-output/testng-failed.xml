@@ -3,15 +3,13 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="amz.qa.testCases.AmzLoginTestPage">
+      <class name="amz.qa.testCases.AmzProdTestPage">
         <methods>
-          <include name="login"/>
-          <include name="tearDown"/>
+          <include name="validateScrollPageAndBuy"/>
+          <include name="tearDownMethod"/>
           <include name="setup"/>
-          <include name="validateTitle"/>
-          <include name="validateUrl"/>
         </methods>
-      </class> <!-- amz.qa.testCases.AmzLoginTestPage -->
+      </class> <!-- amz.qa.testCases.AmzProdTestPage -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

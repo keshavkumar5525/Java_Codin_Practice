@@ -1,6 +1,7 @@
 package amz.qa.testCases;
 
 import java.io.IOException;
+import java.time.Duration;
 import java.util.concurrent.TimeUnit;
 
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -16,6 +17,7 @@ import amaz.qa.pages.checkOutPage;
 import amaz.qa.util.TestUtil;
 import amz.qa.base.AmzTestBase;
 import java.io.File;
+import java.io.FileNotFoundException;
 
 import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.OutputType;
@@ -34,7 +36,7 @@ public class CkOutPageTest extends AmzTestBase {
 	
 	
 	@BeforeMethod
-	public void setup() {
+	public void setup() throws FileNotFoundException {
 		System.setProperty("webdriver.chrome.driver","C:\\Users\\kesha\\Downloads\\chromedriver-win64 (2)\\chromedriver-win64\\chromedriver.exe");
 		 driver = new ChromeDriver();
 	
@@ -48,7 +50,7 @@ public class CkOutPageTest extends AmzTestBase {
 	        
 	        homepage = loginpage.login(prop.getProperty("email"), prop.getProperty("password"));
 	        prodPage = new ProductsPage();
-	        driver.manage().timeouts().pageLoadTimeout(10000, TimeUnit.MILLISECONDS);
+	        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(3));
 	}
 	
 	@Test(priority =0)
